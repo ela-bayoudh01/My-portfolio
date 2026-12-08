@@ -1,0 +1,74 @@
+/* ═══════════════════════════════════════════
+   MOTION — reveals, scroll progress, view transitions
+   All movement lives inside prefers-reduced-motion: no-preference.
+   Durations 200–600ms, easing --ease-out; nothing loops except the hero.
+═══════════════════════════════════════════ */
+
+/* Scroll progress bar (2px, top of the page) */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1100;
+  height: 2px;
+  background: var(--violet);
+  transform: scaleX(var(--progress, 0));
+  transform-origin: left;
+  pointer-events: none;
+}
+
+@keyframes rv-in {
+  from { opacity: 0; transform: translateY(16px); }
+}
+
+@keyframes progress-grow {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+
+  /* Reveals: fade + 16px rise as each element enters the viewport; --i staggers siblings */
+  @supports (animation-timeline: view()) {
+    .rv {
+      animation: rv-in linear both;
+      animation-timeline: view();
+      animation-range: entry calc(min(var(--i, 0), 6) * 5%) entry calc(55% + min(var(--i, 0), 6) * 5%);
+    }
+  }
+
+  /* Fallback (no scroll-driven animations): JS adds .is-in with an IntersectionObserver */
+  .js-reveal .rv {
+    transition: opacity 0.5s var(--ease-out), transform 0.5s var(--ease-out), border-color 0.3s var(--ease-out);
+    transition-delay: calc(min(var(--i, 0), 6) * 60ms), calc(min(var(--i, 0), 6) * 60ms), 0s;
+  }
+  .js-reveal .rv:not(.is-in) {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+
+  @supports (animation-timeline: scroll()) {
+    .scroll-progress {
+      animation: progress-grow linear both;
+      animation-timeline: scroll(root);
+    }
+  }
+
+  /* Case file: the tile morphs into the case-file panel (and back) */
+  ::view-transition-group(case) {
+    animation-duration: 420ms;
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  ::view-transition-old(case),
+  ::view-transition-new(case) {
+    animation-duration: 420ms;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+  }
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 260ms;
+  }
+}

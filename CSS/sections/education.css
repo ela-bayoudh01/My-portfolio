@@ -1,0 +1,60 @@
+/* ═══════════════════════════════════════════
+   06 · SOURCE — degrees table, leadership, languages
+═══════════════════════════════════════════ */
+
+.edu-rows {
+  list-style: none;
+  border-top: 1px solid var(--border);
+}
+
+.edu-row {
+  display: grid;
+  grid-template-columns: 120px minmax(140px, 230px) minmax(0, 1fr);
+  gap: 4px 24px;
+  align-items: baseline;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.edu-years {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.edu-row.is-current .edu-years { color: var(--violet); }
+
+.edu-school { font-weight: 500; }
+
+.edu-degree { color: var(--text-secondary); }
+
+.edu-extra {
+  display: grid;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.edu-extra div {
+  display: grid;
+  grid-template-columns: 120px minmax(0, 1fr);
+  gap: 24px;
+  align-items: baseline;
+}
+
+.edu-extra dt {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.edu-extra dd {
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+@media (max-width: 640px) {
+  .edu-row,
+  .edu-extra div { grid-template-columns: 1fr; gap: 2px; }
+}

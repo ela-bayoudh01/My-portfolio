@@ -1,0 +1,318 @@
+/* ═══════════════════════════════════════════
+   NAVIGATION — sticky nodes rail (desktop) / top bar + full-screen menu (mobile)
+═══════════════════════════════════════════ */
+
+/* ── Top bar (mobile only) ── */
+.topbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  height: var(--topbar-h);
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: var(--ink-glass);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-right: auto;
+}
+
+.brand-mark {
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--violet);
+  border-radius: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--violet);
+}
+
+.brand-name {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-primary);
+}
+
+.nav-toggle {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 10px 6px;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.nav-toggle span {
+  display: block;
+  width: 22px;
+  height: 1.5px;
+  background: var(--text-primary);
+  transition: transform 0.3s var(--ease-out), opacity 0.3s var(--ease-out);
+}
+
+.nav-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+.nav-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.nav-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+/* ── Rail ── */
+.rail {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.rail-id {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.rail-name {
+  font-size: 1.2rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+  line-height: 1.2;
+}
+
+.rail-role {
+  margin-top: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+/* ASCII / dither portrait — canvas over the real <img>; hover, focus or tap reveals the photo */
+.portrait {
+  position: relative;
+  display: block;
+  width: 176px;
+  aspect-ratio: 4 / 5;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  background: var(--ink);
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.portrait img,
+.portrait canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.portrait canvas {
+  opacity: 0;
+  transition: opacity 0.5s var(--ease-out);
+}
+
+.portrait.ascii-ready canvas { opacity: 1; }
+.portrait.ascii-ready[aria-pressed="true"] canvas,
+.portrait.ascii-ready:focus-visible canvas { opacity: 0; }
+
+@media (hover: hover) {
+  .portrait.ascii-ready:hover canvas { opacity: 0; }
+}
+
+/* Nodes: section index drawn as a network path */
+.rail-nav {
+  position: relative;
+  --node-y: 0px;
+}
+
+.rail-nav::before,
+.rail-nav::after {
+  content: '';
+  position: absolute;
+  left: 3.5px;
+  top: 14px;
+  width: 1px;
+  pointer-events: none;
+}
+
+/* full link line */
+.rail-nav::before {
+  bottom: 14px;
+  background: var(--line-faint);
+}
+
+/* lit segment up to the active node */
+.rail-nav::after {
+  height: max(0px, calc(var(--node-y) - 14px));
+  background: var(--violet);
+  transition: height 0.4s var(--ease-out);
+}
+
+.nodes-packet {
+  position: absolute;
+  left: 1px;
+  top: -3px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--rose);
+  box-shadow: 0 0 8px var(--glow-rose);
+  transform: translateY(var(--node-y));
+  transition: transform 0.4s var(--ease-out);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.nodes {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+}
+
+.nodes a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 0;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  transition: color 0.3s var(--ease-out);
+}
+
+.nodes a:hover { color: var(--text-primary); }
+
+.node-dot {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border: 1px solid var(--violet);
+  border-radius: 2px;
+  background: var(--ink);
+  transition: background 0.3s var(--ease-out), box-shadow 0.3s var(--ease-out);
+}
+
+.node-num {
+  color: var(--text-muted);
+  min-width: 2ch;
+}
+
+.node-label { flex: none; }
+
+/* Readable section name next to the pipeline label */
+.node-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--text-muted);
+}
+
+.nodes a.active .node-name { color: var(--text-secondary); }
+
+.nodes a.active { color: var(--text-primary); }
+.nodes a.active .node-dot {
+  background: var(--violet);
+  box-shadow: 0 0 10px var(--glow-violet);
+}
+
+.rail-foot {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  margin-top: auto;
+}
+
+.rail-foot .btn-primary {
+  width: 100%;
+  padding-inline: 14px;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+
+.rail-socials {
+  display: flex;
+  gap: 8px;
+  min-height: 40px; /* reserved for the icon links rendered by JS — no layout shift */
+}
+
+/* ── Desktop: two columns, sticky rail ── */
+@media (min-width: 1024px) {
+  .topbar { display: none; }
+
+  .layout {
+    display: grid;
+    grid-template-columns: var(--rail-w) minmax(0, 1fr);
+  }
+
+  .rail {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    padding: 36px 28px 28px;
+    border-right: 1px solid var(--border);
+  }
+}
+
+/* ── Mobile / tablet: rail becomes the full-screen menu ── */
+@media (max-width: 1023px) {
+  html { scroll-padding-top: calc(var(--topbar-h) + 8px); }
+
+  .rail {
+    position: fixed;
+    inset: var(--topbar-h) 0 0 0;
+    z-index: 999;
+    padding: 28px 24px 32px;
+    overflow-y: auto;
+    background-color: var(--ink);
+    background-image: var(--blueprint);
+    background-size: var(--blueprint-size);
+    transform: translateX(100%);
+    visibility: hidden;
+    transition: transform 0.4s var(--ease-out), visibility 0s linear 0.4s;
+  }
+
+  .rail.open {
+    transform: none;
+    visibility: visible;
+    transition: transform 0.4s var(--ease-out);
+  }
+
+  .rail-foot .lang-switch { display: none; }
+
+  .nodes a {
+    font-size: 0.85rem;
+    padding: 9px 0;
+  }
+
+  body.menu-open { overflow: hidden; }
+}

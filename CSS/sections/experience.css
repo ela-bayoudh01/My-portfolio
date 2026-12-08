@@ -1,0 +1,213 @@
+/* ═══════════════════════════════════════════
+   03 · TRACE — internship route (tabs on wide screens, timeline on small ones)
+═══════════════════════════════════════════ */
+
+.route-nodes {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  margin-bottom: 20px;
+}
+
+/* the route: from the first node's centre to the last one's */
+.route-nodes::before {
+  content: '';
+  position: absolute;
+  top: 18px;
+  left: 10%;
+  right: 10%;
+  height: 1px;
+  background: var(--line);
+}
+
+.route-node {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 12px 6px 14px;
+  border: none;
+  border-radius: var(--r-sm);
+  background: none;
+  font: inherit;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.route-dot {
+  display: block;
+  width: 12px;
+  height: 12px;
+  border: 1px solid var(--violet);
+  border-radius: 2px;
+  background: var(--ink);
+  transition: background 0.3s var(--ease-out), box-shadow 0.3s var(--ease-out);
+}
+
+/* final node: a ring marks the end of the route */
+.is-last > .route-dot { box-shadow: 0 0 0 4px var(--tint-violet); }
+
+.route-node[aria-selected="true"] .route-dot {
+  background: var(--violet);
+  box-shadow: 0 0 12px var(--glow-violet);
+}
+
+.route-year {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  color: var(--text-muted);
+}
+
+.route-company {
+  font-size: 0.92rem;
+  font-weight: 500;
+  text-align: center;
+  color: var(--text-secondary);
+}
+
+.route-node:hover .route-company,
+.route-node[aria-selected="true"] .route-company { color: var(--text-primary); }
+
+.route-panel { padding: 24px 28px; }
+
+.exp-role {
+  margin-top: 8px;
+  font-size: 1.2rem;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.exp-company {
+  margin-top: 4px;
+  color: var(--text-secondary);
+}
+
+.exp-bullets {
+  list-style: none;
+  display: grid;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.exp-bullets li {
+  position: relative;
+  padding-left: 18px;
+  line-height: 1.6;
+}
+
+.exp-bullets li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.62em;
+  width: 6px;
+  height: 6px;
+  border-radius: 1px;
+  background: var(--violet);
+}
+
+.exp-case {
+  display: inline-flex;
+  margin-top: 16px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--violet);
+}
+.exp-case:hover { color: var(--text-primary); }
+
+.route {
+  position: relative;
+  container-type: inline-size;
+}
+
+.route-packet { display: none; }
+
+/* First view: the route line draws left → right, one packet travels it, the final node pulses 3× */
+@media (prefers-reduced-motion: no-preference) {
+  .route-nodes::before {
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.9s var(--ease-out);
+  }
+  .route.is-drawn .route-nodes::before { transform: none; }
+
+  .route-packet {
+    display: block;
+    position: absolute;
+    top: 15.5px;
+    left: 10%;
+    z-index: 2;
+    width: 6px;
+    height: 6px;
+    margin-left: -3px;
+    border-radius: 50%;
+    background: var(--rose);
+    box-shadow: 0 0 8px var(--glow-rose);
+    opacity: 0;
+    pointer-events: none;
+  }
+  .route.is-drawn .route-packet { animation: route-packet 1.5s var(--ease-out) 0.5s both; }
+
+  .route.is-drawn .is-last > .route-dot,
+  .route-list.is-drawn .is-last > .route-dot { animation: node-pulse 1.4s ease-out 1.9s 3; }
+
+  .route-list::before {
+    transform: scaleY(0);
+    transform-origin: top;
+    transition: transform 0.9s var(--ease-out);
+  }
+  .route-list.is-drawn::before { transform: none; }
+}
+
+@keyframes route-packet {
+  0%   { opacity: 0; transform: translateX(0); }
+  10%  { opacity: 1; }
+  88%  { opacity: 1; }
+  100% { opacity: 0; transform: translateX(80cqi); }
+}
+
+@keyframes node-pulse {
+  0%   { box-shadow: 0 0 0 0 var(--glow-violet); }
+  100% { box-shadow: 0 0 0 12px transparent; }
+}
+
+/* Small screens: vertical timeline */
+.route-list { display: none; }
+
+@media (max-width: 899px) {
+  .route { display: none; }
+
+  .route-list {
+    position: relative;
+    display: grid;
+    list-style: none;
+    padding-left: 28px;
+  }
+
+  .route-list::before {
+    content: '';
+    position: absolute;
+    left: 5.5px;
+    top: 8px;
+    bottom: 8px;
+    width: 1px;
+    background: var(--line);
+  }
+
+  .route-item {
+    position: relative;
+    padding-bottom: 28px;
+  }
+
+  .route-item > .route-dot {
+    position: absolute;
+    left: -28px;
+    top: 3px;
+  }
+
+  .route-item.is-last > .route-dot { background: var(--violet); }
+}

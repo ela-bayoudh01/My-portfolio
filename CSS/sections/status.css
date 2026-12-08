@@ -1,0 +1,45 @@
+/* ═══════════════════════════════════════════
+   01 · STATUS — console panel
+═══════════════════════════════════════════ */
+
+.status-panel {
+  display: grid;
+  gap: 12px;
+  padding: 20px 24px;
+  font-family: var(--font-mono);
+}
+
+.status-row {
+  display: grid;
+  grid-template-columns: 120px minmax(0, 1fr);
+  gap: 16px;
+  align-items: baseline;
+}
+
+.status-row dt {
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.status-row dd {
+  font-size: 0.85rem;
+  line-height: 1.6;
+  color: var(--text-primary);
+}
+
+.status-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 10px;
+  border-radius: 50%;
+  background: var(--state-live);
+  box-shadow: 0 0 8px var(--glow-violet);
+  vertical-align: 1px;
+}
+
+@media (max-width: 560px) {
+  .status-row { grid-template-columns: 1fr; gap: 2px; }
+}

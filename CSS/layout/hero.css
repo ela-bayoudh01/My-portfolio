@@ -1,0 +1,301 @@
+/* ═══════════════════════════════════════════
+   HERO — 00 · OBSERVE
+   Kinetic headline + proof metrics + self-drawing network topology
+═══════════════════════════════════════════ */
+
+#home {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  padding: calc(var(--topbar-h) + 40px) var(--pad-x) 64px;
+  overflow: hidden;
+}
+
+@media (min-width: 1024px) {
+  #home { padding-top: 72px; }
+}
+
+/* One soft violet → indigo glow, hero only */
+.hero-glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 60% 55% at 72% 38%, var(--glow-mauve), transparent 70%),
+    radial-gradient(ellipse 55% 50% at 25% 85%, var(--glow-indigo), transparent 70%);
+}
+
+.hero-inner {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 40px 48px;
+}
+
+.hero-copy { max-width: 640px; }
+
+.hero-copy .section-label { margin-bottom: 20px; }
+
+.hero-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  line-height: 1.7;
+  margin-bottom: 20px;
+}
+
+.hero-headline {
+  font-family: var(--font-display);
+  font-size: clamp(2.6rem, 6vw, 4.8rem);
+  font-weight: 500;
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+  color: var(--text-primary);
+  text-wrap: balance;
+}
+
+.hero-headline .accent { color: var(--violet); }
+
+/* Kinetic headline: each word starts as a scattered string of mono glyphs (overlay),
+   then resolves into Geist. Words stay plain inline text, so wrapping is identical
+   with or without the effect — no layout shift. */
+.hero-headline .w { position: relative; }
+
+.hero-headline .w.scr { color: transparent; }
+
+.hero-headline .w.scr::after {
+  content: attr(data-g);
+  position: absolute;
+  left: 0;
+  top: 0.25em;
+  white-space: nowrap;
+  transform: translate(var(--dx, 0px), var(--dy, 0px));
+  font-family: var(--font-mono);
+  font-weight: 400;
+  font-size: 0.7em;
+  letter-spacing: 0.04em;
+  color: var(--violet);
+  opacity: 0.7;
+}
+
+.hero-sub {
+  margin-top: 24px;
+  max-width: 52ch;
+  font-size: 1.05rem;
+  line-height: 1.65;
+  color: var(--text-secondary);
+}
+
+.hero-cta {
+  margin-top: 36px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.hero-icons {
+  display: flex;
+  gap: 8px;
+  min-width: 88px;   /* reserved for the 2 icon links rendered by JS — no layout shift */
+  min-height: 40px;
+}
+
+/* ── Topology: behind the copy at 25% on small screens, own column on wide screens ── */
+.hero-topo {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.12;
+  pointer-events: none;
+}
+
+.hero-topo svg {
+  width: 100%;
+  max-width: 560px;
+  height: auto;
+  overflow: visible;
+}
+
+/* Behind the text: shapes only — no labels or addresses competing with the copy */
+@media (max-width: 1199px) {
+  .hero-topo .topo-text,
+  .hero-topo .topo-flash { display: none; }
+}
+
+.topo-link {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 1;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  transition: stroke 0.3s var(--ease-out);
+}
+.topo-link.hot {
+  stroke: var(--violet);
+  stroke-width: 1.5;
+}
+
+.topo-zone {
+  fill: none;
+  stroke: var(--line);
+  stroke-dasharray: 4 4;
+}
+
+.topo-node {
+  fill: var(--ink);
+  stroke: var(--violet);
+  stroke-width: 1;
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: fill 0.3s var(--ease-out);
+}
+.topo-node.key { fill: var(--violet); }
+.topo-node.ping { fill: var(--rose); stroke: var(--rose); }
+
+.topo-text {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  fill: var(--text-muted);
+  /* ink halo keeps labels legible where they cross links */
+  paint-order: stroke;
+  stroke: var(--ink);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+.topo-text.zone { fill: var(--text-secondary); }
+
+.topo-dim {
+  stroke: var(--line-faint);
+  stroke-width: 1;
+}
+
+.topo-packet {
+  fill: var(--rose);
+  stroke: var(--rose);
+  stroke-width: 4;
+  stroke-opacity: 0.3; /* soft halo */
+}
+.topo-packet.ice { fill: var(--ice); stroke: var(--ice); }
+
+.topo-flash {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  fill: var(--ice);
+  paint-order: stroke;
+  stroke: var(--ink);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+  opacity: 0;
+  transition: opacity 0.2s var(--ease-out);
+}
+.topo-flash.on { opacity: 1; }
+.topo-flash.decided { fill: var(--rose); }
+
+/* Draw-in sequence: links → nodes → annotations. Static (fully drawn) under reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .topo-link {
+    animation: topo-draw 1.2s var(--ease-out) both;
+    animation-delay: calc(var(--i) * 40ms);
+  }
+  .topo-node {
+    animation: topo-pop 0.2s var(--ease-out) both;
+    animation-delay: calc(1000ms + var(--i) * 30ms);
+  }
+  .topo-anno {
+    animation: topo-fade 0.5s var(--ease-out) both;
+    animation-delay: 1.5s;
+  }
+}
+
+@keyframes topo-draw { from { stroke-dashoffset: 1; } }
+@keyframes topo-pop  { from { transform: scale(0.6); opacity: 0; } }
+@keyframes topo-fade { from { opacity: 0; } }
+
+/* ── Proof strip ── */
+.hero-metrics {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.metric {
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px 16px 14px;
+}
+
+.metric-ref {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.metric-value {
+  font-family: var(--font-mono);
+  font-size: clamp(1.1rem, 12cqi, 1.9rem);
+  font-weight: 500;
+  line-height: 1.15;
+  white-space: nowrap;
+  color: var(--text-primary);
+}
+
+.metric-label {
+  font-size: 0.85rem;
+  line-height: 1.4;
+  color: var(--text-secondary);
+}
+
+@media (min-width: 720px) {
+  .hero-metrics { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+/* Wide: copy | topology, metrics full width underneath.
+   The copy column keeps just enough width for a 2-line headline (≈ 8.6 × font-size);
+   the topology takes the rest and bleeds into the right padding. */
+@media (min-width: 1200px) {
+  .hero-inner {
+    grid-template-columns: minmax(min(37vw, 620px), 1fr) minmax(0, 1fr);
+    column-gap: 32px;
+    align-items: center;
+  }
+
+  .hero-headline { font-size: clamp(2.6rem, 4.2vw, 4.4rem); }
+
+  .hero-topo {
+    position: relative;
+    inset: auto;
+    z-index: auto;
+    opacity: 1;
+    margin-right: calc(var(--pad-x) * -0.75);
+    /* centred on the copy block, then lifted so it lines up with the headline
+       (the copy has more content below the headline than above it) */
+    margin-bottom: 72px;
+  }
+
+  .hero-topo svg { max-width: none; }
+
+  .hero-metrics { grid-column: 1 / -1; }
+}

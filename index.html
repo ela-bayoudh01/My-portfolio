@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="description" content="Final-year Cloud & Cybersecurity engineering student — SOC, network security, DevSecOps." />
+  <meta name="theme-color" content="#0d0d14" />
+  <title>Ela Bayoudh — Cloud &amp; Cybersecurity</title>
+  <link rel="canonical" href="https://ela-bayoudh01.github.io/My-portfolio/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://ela-bayoudh01.github.io/My-portfolio/" />
+  <meta property="og:title" content="Ela Bayoudh — Cloud & Cybersecurity" />
+  <meta property="og:description" content="Final-year Cloud & Cybersecurity engineering student — SOC, network security, DevSecOps." />
+  <meta property="og:image" content="https://ela-bayoudh01.github.io/My-portfolio/assets/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Ela Bayoudh — I turn security noise into decisions. Network diagram EDGE → CORE → SOC on a blueprint grid." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Ela Bayoudh — Cloud & Cybersecurity" />
+  <meta name="twitter:description" content="Final-year Cloud & Cybersecurity engineering student — SOC, network security, DevSecOps." />
+  <meta name="twitter:image" content="https://ela-bayoudh01.github.io/My-portfolio/assets/og.png" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="preload" href="assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/geist-mono-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Ela Bayoudh",
+    "jobTitle": "Cloud & Cybersecurity engineering student",
+    "url": "https://ela-bayoudh01.github.io/My-portfolio/",
+    "affiliation": { "@type": "CollegeOrUniversity", "name": "ESPRIM" },
+    "alumniOf": { "@type": "CollegeOrUniversity", "name": "ISIMM — Higher Institute of Computer Science and Mathematics of Monastir" },
+    "knowsLanguage": ["ar", "fr", "en"],
+    "sameAs": ["https://www.linkedin.com/in/ela-bayoudh/", "https://github.com/ela-bayoudh01"]
+  }
+  </script>
+  <link rel="stylesheet" href="CSS/base/variables.css" />
+  <link rel="stylesheet" href="CSS/base/components.css" />
+  <link rel="stylesheet" href="CSS/base/motion.css" />
+  <link rel="stylesheet" href="CSS/layout/navigation.css" />
+  <link rel="stylesheet" href="CSS/layout/hero.css" />
+  <link rel="stylesheet" href="CSS/sections/shared.css" />
+  <link rel="stylesheet" href="CSS/sections/status.css" />
+  <link rel="stylesheet" href="CSS/sections/cases.css" />
+  <link rel="stylesheet" href="CSS/sections/casefile.css" />
+  <link rel="stylesheet" href="CSS/sections/experience.css" />
+  <link rel="stylesheet" href="CSS/sections/skills.css" />
+  <link rel="stylesheet" href="CSS/sections/recognition.css" />
+  <link rel="stylesheet" href="CSS/sections/education.css" />
+  <link rel="stylesheet" href="CSS/sections/notes.css" />
+  <link rel="stylesheet" href="CSS/sections/contact.css" />
+  <link rel="stylesheet" href="CSS/sections/footer.css" />
+</head>
+<body>
+
+  <div class="scroll-progress" aria-hidden="true"></div>
+
+  <a class="skip-link" href="#main" data-i18n="a11y.skip">Skip to content</a>
+
+  <!-- TOP BAR (mobile / tablet) -->
+  <header class="topbar">
+    <a href="#home" class="brand">
+      <span class="brand-mark" aria-hidden="true">EB</span>
+      <span class="brand-name">Ela Bayoudh</span>
+    </a>
+    <div class="lang-switch">
+      <button type="button" class="lang-btn" data-lang="en" lang="en">EN<span class="sr-only"> — English</span></button>
+      <button type="button" class="lang-btn" data-lang="fr" lang="fr">FR<span class="sr-only"> — Français</span></button>
+    </div>
+    <button type="button" class="nav-toggle" id="nav-toggle" aria-controls="rail" aria-expanded="false" data-i18n-aria="nav.toggle" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <div class="layout">
+
+    <!-- NODES RAIL (sticky on desktop, full-screen menu on mobile) -->
+    <aside class="rail" id="rail">
+      <div class="rail-id">
+        <button type="button" class="portrait" aria-pressed="false" data-i18n-aria="rail.portrait" aria-label="Ela Bayoudh — show photo">
+          <img src="assets/img/profile.webp" srcset="assets/img/profile-240.webp 240w, assets/img/profile.webp 480w" sizes="176px" width="480" height="600" alt="Ela Bayoudh" decoding="async" />
+          <canvas aria-hidden="true"></canvas>
+        </button>
+        <div>
+          <p class="rail-name">Ela Bayoudh</p>
+          <p class="rail-role" id="rail-role">Cloud &amp; Cybersecurity · Blue team</p>
+        </div>
+      </div>
+
+      <nav class="rail-nav" data-i18n-aria="nav.label" aria-label="Sections">
+        <ol class="nodes" id="rail-nodes"></ol>
+        <span class="nodes-packet" aria-hidden="true"></span>
+      </nav>
+
+      <div class="rail-foot">
+        <a href="CV_Ela-Bayoudh_EN.pdf" download data-cv-download class="btn-primary">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span data-i18n="hero.downloadCv">Download CV</span>
+        </a>
+        <div class="rail-socials" id="rail-socials"></div>
+        <div class="lang-switch">
+          <button type="button" class="lang-btn" data-lang="en" lang="en">EN<span class="sr-only"> — English</span></button>
+          <button type="button" class="lang-btn" data-lang="fr" lang="fr">FR<span class="sr-only"> — Français</span></button>
+        </div>
+      </div>
+    </aside>
+
+    <div class="content">
+      <main id="main" tabindex="-1">
+
+        <!-- 00 · OBSERVE — the static English copy below is the first paint (no layout shift) and the
+             no-JS fallback; JS re-renders it from data/profile.js (source of truth) in the active language. -->
+        <section id="home" aria-labelledby="hero-headline">
+          <div class="hero-glow" aria-hidden="true"></div>
+          <div class="hero-inner">
+            <div class="hero-copy">
+              <div class="section-label">
+                <span class="section-label-num">00</span>
+                <span class="section-label-line"></span>
+                <span class="section-label-text" id="hero-label">Observe</span>
+              </div>
+              <p class="hero-eyebrow" id="hero-eyebrow">Final-year Cloud &amp; Cybersecurity engineering student&nbsp;· ESPRIM&nbsp;· Monastir,&nbsp;TN</p>
+              <h1 class="hero-headline" id="hero-headline"><span class="sr-only">I turn security noise into decisions.</span><span class="kinetic" aria-hidden="true"><span class="w">I</span> <span class="w">turn</span> <span class="w">security</span> <span class="w">noise</span> <span class="w">into</span> <span class="w accent">decisions.</span></span></h1>
+              <p class="hero-sub" id="hero-sub">Blue-team focused: network security, SOC detection and DevSecOps. Final-year engineering student, graduating 2027.</p>
+              <div class="hero-cta">
+                <a href="CV_Ela-Bayoudh_EN.pdf" download data-cv-download class="btn-primary">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                  <span data-i18n="hero.downloadCv">Download CV</span>
+                </a>
+                <a href="#cases" class="btn-ghost" data-i18n="hero.openCases">Open case files</a>
+                <div class="hero-icons" id="hero-icons"></div>
+              </div>
+            </div>
+            <div class="hero-topo" id="hero-topo" aria-hidden="true"></div>
+            <ul class="hero-metrics" id="hero-metrics">
+              <li class="metric card bracketed"><span class="metric-ref">Flow Guard</span><span class="metric-value tabular-nums">81% → 0.5%</span><span class="metric-label">false positives cut</span></li>
+              <li class="metric card bracketed"><span class="metric-ref">Flow Guard</span><span class="metric-value tabular-nums">323</span><span class="metric-label">automated tests</span></li>
+              <li class="metric card bracketed"><span class="metric-ref">Awards</span><span class="metric-value tabular-nums">2×</span><span class="metric-label">hackathon 1st place</span></li>
+              <li class="metric card bracketed"><span class="metric-ref">Experience</span><span class="metric-value tabular-nums">5</span><span class="metric-label">internships</span></li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- 01 · STATUS -->
+        <section id="status" class="section section--tight" aria-labelledby="status-title">
+          <header class="section-head rv" data-head="status"></header>
+          <div id="status-body"></div>
+        </section>
+
+        <!-- 02 · UNDERSTAND -->
+        <section id="cases" class="section" aria-labelledby="cases-title">
+          <header class="section-head rv" data-head="cases"></header>
+          <div id="cases-body"></div>
+        </section>
+
+        <!-- 03 · TRACE -->
+        <section id="experience" class="section" aria-labelledby="experience-title">
+          <header class="section-head rv" data-head="experience"></header>
+          <div id="experience-body"></div>
+        </section>
+
+        <!-- 04 · QUALIFY -->
+        <section id="skills" class="section" aria-labelledby="skills-title">
+          <header class="section-head rv" data-head="skills"></header>
+          <div id="skills-body"></div>
+        </section>
+
+        <!-- 05 · VALIDATED -->
+        <section id="recognition" class="section" aria-labelledby="recognition-title">
+          <header class="section-head rv" data-head="recognition"></header>
+          <div id="recognition-body"></div>
+        </section>
+
+        <!-- 06 · SOURCE -->
+        <section id="education" class="section" aria-labelledby="education-title">
+          <header class="section-head rv" data-head="education"></header>
+          <div id="education-body"></div>
+        </section>
+
+        <!-- 07 · NOTES -->
+        <section id="notes" class="section" aria-labelledby="notes-title">
+          <header class="section-head rv" data-head="notes"></header>
+          <div id="notes-body"></div>
+        </section>
+
+        <!-- 08 · DECIDE -->
+        <section id="contact" class="section" aria-labelledby="contact-title">
+          <header class="section-head rv" data-head="contact"></header>
+          <div id="contact-body"></div>
+        </section>
+
+      </main>
+
+      <footer>
+        <p class="footer-copy" id="footer-copy"></p>
+        <div class="footer-links" id="footer-links"></div>
+      </footer>
+    </div><!-- /.content -->
+
+  </div><!-- /.layout -->
+
+  <!-- Case-file view (deep link: #case/<id>) -->
+  <dialog class="case-file" id="case-file" aria-labelledby="case-file-title">
+    <div class="cf-panel">
+      <button type="button" class="icon-link cf-close" data-close data-i18n-aria="caseFile.close" aria-label="Close case file">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+      <div class="cf-body"></div>
+    </div>
+  </dialog>
+
+  <p class="toast" id="toast" role="status" aria-live="polite"></p>
+
+  <script type="module" src="JS/main.js"></script>
+</body>
+</html>

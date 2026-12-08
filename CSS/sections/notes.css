@@ -1,0 +1,49 @@
+/* ═══════════════════════════════════════════
+   07 · NOTES — LinkedIn posts
+═══════════════════════════════════════════ */
+
+.notes-grid {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.note {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 170px;
+  padding: 20px;
+}
+
+.note > .note-title { position: static; } /* lets the stretched link cover the card */
+
+.note-title {
+  font-size: 1.02rem;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.note-link { color: var(--text-primary); }
+.note-link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+.note-link:focus-visible { outline: none; }
+.note:has(.note-link:focus-visible) { outline: 2px solid var(--violet); outline-offset: 2px; }
+.note:hover .note-link { color: var(--violet); }
+
+.note-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: auto;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--violet);
+}

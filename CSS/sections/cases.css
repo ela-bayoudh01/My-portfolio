@@ -1,0 +1,199 @@
+/* ═══════════════════════════════════════════
+   02 · UNDERSTAND — filters, bento of case files, "More work"
+═══════════════════════════════════════════ */
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.chip--skill,
+.chip--skill[aria-pressed="true"] {
+  color: var(--rose);
+  border-color: var(--rose);
+  background: var(--tint-rose);
+}
+
+/* Bento: Flow Guard 2×2; the others 2×1 on desktop so the grid closes without gaps */
+.bento {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-flow: dense;
+  gap: 16px;
+}
+
+.case {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 22px;
+  min-height: 240px;
+}
+
+.case--xl { grid-column: span 2; grid-row: span 2; }
+.case--wide,
+.case--sm { grid-column: span 2; }
+
+.case > .case-title { position: static; } /* lets the stretched link cover the whole tile */
+
+.case-title {
+  font-size: 1.15rem;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+.case--xl .case-title { font-size: 1.45rem; }
+
+.case-link { color: var(--text-primary); }
+.case-link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+.case-link:focus-visible { outline: none; }
+.case:has(.case-link:focus-visible) { outline: 2px solid var(--violet); outline-offset: 2px; }
+.case:hover .case-link { color: var(--violet); }
+
+.case-outcome {
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--violet);
+}
+
+.case-visual {
+  display: flex;
+  align-items: center;
+  margin-top: auto;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  background-color: var(--ink);
+  background-image: var(--blueprint);
+  background-size: var(--blueprint-size);
+}
+
+/* the 2×2 tile also lists its key results */
+.case-points {
+  list-style: none;
+  display: grid;
+  gap: 6px;
+}
+.case-points li {
+  position: relative;
+  padding-left: 16px;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+.case-points li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.6em;
+  width: 5px;
+  height: 5px;
+  border-radius: 1px;
+  background: var(--violet);
+}
+
+/* the 2×2 tile gives its diagram the remaining room instead of leaving a gap above it */
+.case--xl .case-visual { flex: 1; padding: 20px; }
+
+/* thumbnails sharpen on hover / focus (fine pointers, motion-safe only) */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .case-visual .diagram {
+    filter: blur(0.6px);
+    opacity: 0.75;
+    transition: filter 0.4s var(--ease-out), opacity 0.4s var(--ease-out);
+  }
+  .case:hover .case-visual .diagram,
+  .case:has(.case-link:focus-visible) .case-visual .diagram {
+    filter: none;
+    opacity: 1;
+  }
+}
+
+/* smaller tiles show a compact thumbnail (the full diagram is in the case file),
+   which also keeps the column beside the 2×2 tile close to its height */
+.case--wide .diagram,
+.case--sm .diagram { max-height: 180px; }
+
+.cases-empty {
+  padding: 32px 0;
+  color: var(--text-secondary);
+}
+
+/* More work */
+.more { margin-top: 44px; }
+
+.more-title {
+  margin-bottom: 12px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.more-list {
+  list-style: none;
+  border-top: 1px solid var(--border);
+}
+
+.more-row {
+  display: grid;
+  grid-template-columns: minmax(150px, 230px) minmax(0, 1fr) auto auto;
+  gap: 4px 20px;
+  align-items: baseline;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.more-name { font-weight: 500; }
+
+.more-desc {
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: var(--text-secondary);
+}
+
+.more-period {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.more-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--violet);
+  white-space: nowrap;
+}
+.more-link:hover { color: var(--text-primary); }
+
+@media (max-width: 1100px) {
+  .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .case--xl { grid-row: auto; }
+  .case--sm { grid-column: span 1; }
+}
+
+@media (max-width: 640px) {
+  .bento { grid-template-columns: 1fr; }
+  .case--xl,
+  .case--wide,
+  .case--sm { grid-column: auto; }
+}
+
+@media (max-width: 760px) {
+  .more-row { grid-template-columns: 1fr; }
+}
