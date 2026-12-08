@@ -4,6 +4,8 @@
 //   nodes: { id, x, y, label, kind? 'key' | 'mine' | 'team' | 'alert' } in a 400×220 box
 //   links: [from, to, kind?]   zones: [x, y, w, h, label]
 // links / evidence: { kind: 'repo' | 'team-repo' | 'video', label, url }
+//   evidence images: { kind: 'image', src, w, h, caption, alt } → gallery in the case file
+// approach: a paragraph, or a list of bullets. topology: 'datacenter' → interactive blueprint (dcTopology.js)
 export const projects = [
   {
     id: 'flow-guard',
@@ -148,51 +150,169 @@ export const projects = [
     size: 'wide',
     category: ['cloud', 'network'],
     state: 'done',
-    title: { en: 'Mini Data Center — Design & GNS3 Simulation', fr: 'Mini Data Center — Conception & simulation GNS3' },
-    meta: { en: 'Team project · My part: HA & supervision', fr: "Projet d'équipe · Ma partie : HA & supervision" },
+    title: { en: 'Mini Data Center: Tier III design & GNS3 simulation', fr: 'Mini Data Center : conception Tier III & simulation GNS3' },
+    meta: { en: 'Team of 5 · My part: HA to supervision', fr: 'Équipe de 5 · Ma partie : de la HA à la supervision' },
     outcome: {
-      en: 'Validated by the jury, including a live high-availability test',
-      fr: 'Validé par le jury, avec un test de haute disponibilité en direct',
+      en: 'Designed a Tier III mini data center and proved it in a 30+ node GNS3 lab: no single point of failure, Zero Trust segmentation, NOC/SOC supervision.',
+      fr: "Conception d'un mini data center Tier III, prouvée par une maquette GNS3 de plus de 30 nœuds : aucun point unique de défaillance, segmentation Zero Trust, supervision NOC/SOC.",
     },
     context: {
-      en: 'Team project · module "Projet Data Center" · ESPRIM · Sep – Nov 2026',
-      fr: "Projet d'équipe · module « Projet Data Center » · ESPRIM · sept. – nov. 2026",
+      en: 'Team project (5 students) · module "Projet Data Center" · ESPRIM · Sep – Nov 2026 · validated by a jury',
+      fr: "Projet d'équipe (5 étudiants) · module « Projet Data Center » · ESPRIM · sept. – nov. 2026 · validé par un jury",
     },
     role: {
-      en: 'Technical design of redundancy and high availability through NOC/SOC supervision — I presented this part at the defense.',
-      fr: "Conception technique de la redondance et de la haute disponibilité via la supervision NOC/SOC — partie que j'ai présentée en soutenance.",
+      en: 'Technical design from high availability to supervision: redundancy (VRRP, LACP, CARP + pfsync), network security and flow control, infrastructure services (DNS, LDAP, MariaDB replication, NAS) and NOC/SOC monitoring. I presented this part to the jury.',
+      fr: "Conception technique de la haute disponibilité à la supervision : redondance (VRRP, LACP, CARP + pfsync), sécurité réseau et contrôle des flux, services d'infrastructure (DNS, LDAP, réplication MariaDB, NAS) et supervision NOC/SOC. J'ai présenté cette partie au jury.",
     },
     problem: {
-      en: 'Design a small enterprise data center — site, buildings, Tier classification, power, cooling and physical security plans — and prove it works in a simulation using only free tools and images.',
-      fr: "Concevoir un petit data center d'entreprise — site, bâtiments, classification Tier, plans d'alimentation, de climatisation et de sécurité physique — et prouver qu'il fonctionne en simulation, avec uniquement des outils et images libres.",
+      en: 'Design a secure, highly available data center (site, buildings, surfaces, power, cooling, physical security) and prove the design works with free tools only.',
+      fr: 'Concevoir un data center sécurisé et hautement disponible (site, bâtiments, surfaces, énergie, climatisation, sécurité physique) et prouver que la conception fonctionne, avec des outils gratuits uniquement.',
     },
     approach: {
-      en: '3 zones modelled in GNS3 — an IT building (white room, duplicated racks), a technical building (cameras, biometrics, sensors) and a logistics building (admin PCs, SOC, NOC) — connected through a core router and an OPNsense firewall to the Internet, with SAN storage (iSCSI; FC/FCoE studied), an LDAP directory, a redundancy design and NOC/SOC supervision.',
-      fr: "3 zones modélisées sous GNS3 — un bâtiment IT (salle blanche, baies dupliquées), un bâtiment technique (caméras, biométrie, capteurs) et un bâtiment logistique (postes admin, SOC, NOC) — reliées par un routeur cœur et un firewall OPNsense vers Internet, avec stockage SAN (iSCSI ; FC/FCoE étudiés), un annuaire LDAP, une conception redondante et une supervision NOC/SOC.",
+      en: [
+        'Design baseline: ANSI/TIA-942, target Tier III (concurrent maintainability); 192 m² building split into 3 zones: IT, technical, logistics.',
+        'Dual ISP (FAI-A / FAI-B) → 2 OPNsense firewalls in CARP + pfsync → 2 VyOS cores in VRRP (CORE-1 master, priority 110 + STP root) linked by LACP bond0 → dual-homed access switches (Open vSwitch).',
+        '10 service VLANs (+ transit VLAN 99) with inter-VLAN default-deny on the cores and on the firewalls (Zero Trust); unused ports parked in VLAN 999.',
+        'DMZ (WEB-1 / WEB-2) published only through NAT 203.0.113.2:80 → WEB-1; DMZ → internal networks is always denied.',
+        'Mirrored racks: every service exists twice (WEB, APP, DNS, BDD), one copy per rack.',
+        'Services: DNS-1 / DNS-2 (dnsmasq, zone dc.local), OpenLDAP (Zabbix login for NOC operators, read-only), MariaDB master → read-only replica, NAS OpenMediaVault (NFS / SMB, all_squash, active-backup bond to both racks).',
+        'Supervision: Zabbix (NOC: availability, SNMP on the cores, UPS / environment) + Wazuh SIEM (SOC: firewall syslog, agents, attack detection).',
+        'Simulated IoT physical access control: biometric reader BIO-1 → controller over MQTT, with per-device accounts and ACLs.',
+      ],
+      fr: [
+        'Référentiel : ANSI/TIA-942, objectif Tier III (maintenabilité sans interruption) ; bâtiment de 192 m² découpé en 3 zones : IT, technique, logistique.',
+        'Double FAI (FAI-A / FAI-B) → 2 pare-feu OPNsense en CARP + pfsync → 2 cœurs VyOS en VRRP (CORE-1 maître, priorité 110 + racine STP) reliés par l’agrégat LACP bond0 → commutateurs d’accès à double attachement (Open vSwitch).',
+        '10 VLAN de service (+ VLAN 99 de transit) avec refus inter-VLAN par défaut sur les cœurs et sur les pare-feu (Zero Trust) ; ports inutilisés parqués dans le VLAN 999.',
+        'DMZ (WEB-1 / WEB-2) publiée uniquement par NAT 203.0.113.2:80 → WEB-1 ; DMZ → réseaux internes est toujours refusé.',
+        'Racks en miroir : chaque service existe en double (WEB, APP, DNS, BDD), une copie par rack.',
+        'Services : DNS-1 / DNS-2 (dnsmasq, zone dc.local), OpenLDAP (connexion Zabbix des opérateurs NOC, en lecture seule), MariaDB maître → réplique en lecture seule, NAS OpenMediaVault (NFS / SMB, all_squash, bond actif-secours vers les deux racks).',
+        'Supervision : Zabbix (NOC : disponibilité, SNMP sur les cœurs, onduleurs / environnement) + SIEM Wazuh (SOC : syslog des pare-feu, agents, détection d’attaques).',
+        'Contrôle d’accès physique IoT simulé : lecteur biométrique BIO-1 → contrôleur via MQTT, avec comptes et ACL par appareil.',
+      ],
     },
     results: {
-      en: ['Validated by the jury, including a live high-availability test'],
-      fr: ['Validé par le jury, avec un test de haute disponibilité en direct'],
+      en: [
+        'CORE-1 shut down during a continuous ping: 48 packets lost (~50 s), then CORE-2 takes over every VLAN; CORE-1 resumes master on return (preemption).',
+        'FW-1 shut down: FW-2 becomes master on both VIPs with sessions preserved (pfsync); the site stays reachable.',
+        'Whole rack 1 switch (ACC-1) down: WEB-2, DNS-2 and APP-2 keep answering with no loss.',
+        'NAS link cut: 2–3 packets lost (~2 s), then failover to the second NIC.',
+        'Replication: a row inserted on BDD-1 appears on BDD-2; writing directly on BDD-2 is refused (ERROR 1290).',
+        'DMZ isolation: WEB-1 → internal = 100% loss and a firewall "DMZ → internal denied" log.',
+        'Detection: SSH brute force detected by Wazuh (rules 5710 and 5712, level 10); unavailable UPS-A / CORE-2 raised High alerts in Zabbix.',
+      ],
+      fr: [
+        'Arrêt de CORE-1 pendant un ping continu : 48 paquets perdus (~50 s), puis CORE-2 reprend tous les VLAN ; CORE-1 redevient maître à son retour (préemption).',
+        'Arrêt de FW-1 : FW-2 devient maître sur les deux VIP en conservant les sessions (pfsync) ; le site reste joignable.',
+        'Commutateur du rack 1 (ACC-1) arrêté : WEB-2, DNS-2 et APP-2 continuent de répondre, sans perte.',
+        'Coupure du lien du NAS : 2 à 3 paquets perdus (~2 s), puis bascule sur la deuxième carte réseau.',
+        'Réplication : une ligne insérée sur BDD-1 apparaît sur BDD-2 ; l’écriture directe sur BDD-2 est refusée (ERROR 1290).',
+        'Isolation de la DMZ : WEB-1 → interne = 100 % de pertes et un journal pare-feu « DMZ vers interne interdit ».',
+        'Détection : force brute SSH détectée par Wazuh (règles 5710 et 5712, niveau 10) ; UPS-A / CORE-2 indisponibles ont levé des alertes High dans Zabbix.',
+      ],
     },
-    stack: ['GNS3', 'OPNsense', 'SAN (iSCSI)', 'LDAP', 'Linux'],
-    evidence: [],
+    next: {
+      en: 'Close the known limits of the lab: HTTPS + a WAF in front of WEB, a load balancer instead of the manual WEB-1 → WEB-2 switch, automated database promotion and restore tests (RTO / RPO), LDAPS and MQTT over TLS, and firewall configuration sync (XMLRPC).',
+      fr: "Combler les limites connues de la maquette : HTTPS + un WAF devant WEB, un répartiteur de charge à la place de la bascule manuelle WEB-1 → WEB-2, la promotion automatique de la base et des tests de restauration (RTO / RPO), LDAPS et MQTT sur TLS, et la synchronisation de configuration des pare-feu (XMLRPC).",
+    },
+    stack: ['GNS3', 'VyOS', 'OPNsense', 'Open vSwitch', 'Docker', 'MariaDB', 'OpenMediaVault', 'OpenLDAP', 'dnsmasq', 'Zabbix 7.0', 'Wazuh 4.12', 'MQTT'],
+    // Interactive blueprint of the real topology: data/datacenter-topology.js
+    topology: 'datacenter',
+    evidence: [
+      {
+        kind: 'image', src: 'assets/img/mini-datacenter/gns3-topology.webp', w: 1600, h: 1423,
+        caption: { en: 'Final GNS3 topology', fr: 'Topologie GNS3 finale' },
+        alt: {
+          en: 'The team’s original GNS3 diagram: simulated Internet with FAI-A and FAI-B, firewalls FW-1 and FW-2, cores CORE-1 and CORE-2, then the IT, technical and logistics buildings with every VLAN and address.',
+          fr: "Le schéma GNS3 original de l'équipe : Internet simulé avec FAI-A et FAI-B, pare-feu FW-1 et FW-2, cœurs CORE-1 et CORE-2, puis les bâtiments IT, technique et logistique avec chaque VLAN et chaque adresse.",
+        },
+      },
+      {
+        kind: 'image', src: 'assets/img/mini-datacenter/floor-plan.webp', w: 1600, h: 900,
+        caption: { en: 'Physical floor plan (192 m², 3 zones)', fr: 'Plan physique (192 m², 3 zones)' },
+        alt: {
+          en: 'Floor plan of the 16 m × 12 m building: electrical and battery rooms, IT room with two rack rows and hot / cold aisles, meet-me room, NOC/SOC room, offices, and an outdoor technical zone with generators and chillers.',
+          fr: 'Plan du bâtiment de 16 m × 12 m : local électrique et local batteries, salle IT avec deux rangées de racks et allées chaudes / froides, salle MMR, salle NOC/SOC, bureaux, et zone technique extérieure avec groupes électrogènes et groupes froids.',
+        },
+      },
+      {
+        kind: 'image', src: 'assets/img/mini-datacenter/vrrp-core2-master.webp', w: 1160, h: 975,
+        caption: { en: 'CORE-1 down: CORE-2 becomes VRRP master', fr: 'CORE-1 arrêté : CORE-2 devient maître VRRP' },
+        alt: {
+          en: 'VyOS terminal on CORE-2: "show vrrp" lists VLANs 10 to 99 as BACKUP, then all of them as MASTER after CORE-1 is shut down.',
+          fr: "Terminal VyOS sur CORE-2 : « show vrrp » affiche les VLAN 10 à 99 en BACKUP, puis tous en MASTER après l'arrêt de CORE-1.",
+        },
+      },
+      {
+        kind: 'image', src: 'assets/img/mini-datacenter/carp-fw2-master.webp', w: 1180, h: 937,
+        caption: { en: 'FW-1 down: FW-2 becomes CARP master', fr: 'FW-1 arrêté : FW-2 devient maître CARP' },
+        alt: {
+          en: 'OPNsense virtual IP status on FW-2: the DMZ VIP 10.0.20.254 and the LAN VIP 10.0.0.254 are both MASTER.',
+          fr: "Statut des IP virtuelles OPNsense sur FW-2 : la VIP DMZ 10.0.20.254 et la VIP LAN 10.0.0.254 sont toutes deux MASTER.",
+        },
+      },
+      {
+        kind: 'image', src: 'assets/img/mini-datacenter/dmz-isolation.webp', w: 1421, h: 487,
+        caption: { en: 'DMZ isolation: WEB-1 cannot reach internal networks', fr: 'Isolation de la DMZ : WEB-1 ne joint pas les réseaux internes' },
+        alt: {
+          en: 'Terminal on WEB-1: pings to 10.0.30.11 and 10.0.10.50 get 100% packet loss, while the external client 192.0.2.100 answers.',
+          fr: 'Terminal sur WEB-1 : les pings vers 10.0.30.11 et 10.0.10.50 donnent 100 % de pertes, alors que le client externe 192.0.2.100 répond.',
+        },
+      },
+      {
+        kind: 'image', src: 'assets/img/mini-datacenter/mariadb-replication.webp', w: 1600, h: 1050,
+        caption: { en: 'MariaDB master → read-only replica', fr: 'MariaDB maître → réplique en lecture seule' },
+        alt: {
+          en: 'Replication diagram (in French): APP-1 writes to BDD-1, BDD-2 reads its binlog continuously and replays each change; direct writes on BDD-2 are refused (ERROR 1290); backups go to NAS-1 over NFS.',
+          fr: 'Schéma de réplication : APP-1 écrit sur BDD-1, BDD-2 lit son binlog en continu et rejoue chaque modification ; les écritures directes sur BDD-2 sont refusées (ERROR 1290) ; les sauvegardes partent vers NAS-1 en NFS.',
+        },
+      },
+      {
+        kind: 'image', src: 'assets/img/mini-datacenter/wazuh-ssh-bruteforce.webp', w: 1286, h: 957,
+        caption: { en: 'Wazuh detects an SSH brute-force attack', fr: 'Wazuh détecte une attaque SSH par force brute' },
+        alt: {
+          en: 'Wazuh Threat Hunting view: ten alerts on agent BDD-1, rule 5710 (level 5) and rule 5712 "brute force" (level 10).',
+          fr: 'Vue Threat Hunting de Wazuh : dix alertes sur l’agent BDD-1, règle 5710 (niveau 5) et règle 5712 « brute force » (niveau 10).',
+        },
+      },
+      {
+        kind: 'image', src: 'assets/img/mini-datacenter/zabbix-dashboard.webp', w: 1277, h: 955,
+        caption: { en: 'Zabbix NOC dashboard', fr: 'Tableau de bord NOC Zabbix' },
+        alt: {
+          en: 'Zabbix "DC-NOC" global view with host availability, problems by severity and the current problems list.',
+          fr: 'Vue globale Zabbix « DC-NOC » avec la disponibilité des hôtes, les problèmes par sévérité et la liste des problèmes en cours.',
+        },
+      },
+      {
+        kind: 'image', src: 'assets/img/mini-datacenter/bio1-access-control.webp', w: 1233, h: 941,
+        caption: { en: 'Simulated biometric access control (MQTT)', fr: "Contrôle d'accès biométrique simulé (MQTT)" },
+        alt: {
+          en: 'BIO-1 terminal: a known fingerprint opens the door, an unknown fingerprint (EMP-999) keeps it closed; each scan is sent to CTRL-ACCES at 10.0.71.10.',
+          fr: 'Terminal BIO-1 : une empreinte connue ouvre la porte, une empreinte inconnue (EMP-999) la laisse fermée ; chaque lecture est envoyée à CTRL-ACCES (10.0.71.10).',
+        },
+      },
+    ],
     links: [],
+    // Simplified view (case tile + small screens): tiers, buildings and VLAN counts, no addresses.
     diagram: {
       alt: {
-        en: 'The IT building (with SAN storage and LDAP), the technical building and the logistics building (SOC and NOC) connect to a core router, then an OPNsense firewall, then the Internet.',
-        fr: "Le bâtiment IT (avec stockage SAN et LDAP), le bâtiment technique et le bâtiment logistique (SOC et NOC) sont reliés à un routeur cœur, puis à un firewall OPNsense, puis à Internet.",
+        en: 'Simplified view: Internet with two ISPs, two firewalls in CARP, two cores in VRRP, then the IT building (5 VLANs), the technical building (3 VLANs) and the logistics building (3 VLANs), each linked to both cores.',
+        fr: 'Vue simplifiée : Internet avec deux FAI, deux pare-feu en CARP, deux cœurs en VRRP, puis le bâtiment IT (5 VLAN), le bâtiment technique (3 VLAN) et le bâtiment logistique (3 VLAN), chacun relié aux deux cœurs.',
       },
+      zones: [[40, 56, 300, 40, { en: 'EDGE · CARP', fr: 'EDGE · CARP' }], [40, 104, 300, 40, { en: 'CORE · VRRP', fr: 'CŒUR · VRRP' }]],
       nodes: [
-        { id: 'san', x: 62, y: 25, label: 'SAN · iSCSI' },
-        { id: 'ldap', x: 168, y: 25, label: 'LDAP' },
-        { id: 'it', x: 92, y: 82, label: { en: 'IT BLDG · RACKS', fr: 'BÂT. IT · BAIES' } },
-        { id: 'tech', x: 92, y: 138, label: { en: 'TECH BLDG', fr: 'BÂT. TECHNIQUE' } },
-        { id: 'log', x: 100, y: 192, label: { en: 'LOGISTICS · SOC/NOC', fr: 'LOGISTIQUE · SOC/NOC' }, kind: 'mine' },
-        { id: 'core', x: 238, y: 138, label: { en: 'CORE ROUTER', fr: 'ROUTEUR CŒUR' }, kind: 'key' },
-        { id: 'fw', x: 335, y: 138, label: 'OPNSENSE', kind: 'key' },
-        { id: 'net', x: 335, y: 70, label: 'INTERNET' },
+        { id: 'net', x: 230, y: 24, label: { en: 'INTERNET · FAI-A / FAI-B', fr: 'INTERNET · FAI-A / FAI-B' } },
+        { id: 'fw1', x: 170, y: 76, label: 'FW-1', kind: 'key' },
+        { id: 'fw2', x: 290, y: 76, label: 'FW-2', kind: 'key' },
+        { id: 'c1', x: 170, y: 124, label: 'CORE-1', kind: 'key' },
+        { id: 'c2', x: 290, y: 124, label: 'CORE-2', kind: 'key' },
+        { id: 'it', x: 66, y: 190, label: { en: 'IT · 5 VLANS', fr: 'IT · 5 VLAN' } },
+        { id: 'tech', x: 200, y: 190, label: { en: 'TECH · 3 VLANS', fr: 'TECHNIQUE · 3 VLAN' } },
+        { id: 'log', x: 334, y: 190, label: { en: 'LOGISTICS · 3 VLANS', fr: 'LOGISTIQUE · 3 VLAN' } },
       ],
-      links: [['san', 'it'], ['ldap', 'it'], ['it', 'core'], ['tech', 'core'], ['log', 'core'], ['core', 'fw'], ['fw', 'net']],
+      links: [
+        ['net', 'fw1'], ['net', 'fw2'], ['fw1', 'fw2'], ['fw1', 'c1'], ['fw1', 'c2'], ['fw2', 'c1'], ['fw2', 'c2'], ['c1', 'c2'],
+        ['c1', 'it'], ['c2', 'it'], ['c1', 'tech'], ['c2', 'tech'], ['c1', 'log'], ['c2', 'log'],
+      ],
     },
   },
   {

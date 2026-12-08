@@ -8,8 +8,9 @@ import { ui } from '../../data/ui.js';
 import { getLocale, tr } from '../i18n.js';
 import { diagramSVG } from './diagram.js';
 import { icon } from './icons.js';
+import { datacenterHTML, mountDatacenter } from './dcTopology.js';
 
-let dialog, body, current = null, openedByClick = false;
+let dialog, body, current = null, openedByClick = false, unmount = null;
 
 const LINK_ICON = { repo: 'github', 'team-repo': 'github', video: 'play' };
 
@@ -18,11 +19,32 @@ function linkHTML(l) {
     ${icon(LINK_ICON[l.kind] || 'external', 16)}<span>${tr(l.label)}</span>${icon('external', 12)}</a></li>`;
 }
 
+function imageHTML(img) {
+  return `<li><figure class="cf-shot">
+    <a href="${img.src}" target="_blank" rel="noopener">
+      <img src="${img.src}" width="${img.w}" height="${img.h}" alt="${tr(img.alt).replace(/"/g, '&quot;')}" loading="lazy" decoding="async"/></a>
+    <figcaption>${tr(img.caption)}</figcaption></figure></li>`;
+}
+
+function evidenceHTML(list) {
+  const images = list.filter(e => e.kind === 'image');
+  const others = list.filter(e => e.kind !== 'image');
+  return `${others.length ? `<ul class="cf-links">${others.map(linkHTML).join('')}</ul>` : ''}
+    ${images.length ? `<ul class="cf-gallery">${images.map(imageHTML).join('')}</ul>` : ''}`;
+}
+
 function caseHTML(p) {
   const t = ui[getLocale()].caseFile;
   const states = ui[getLocale()].state;
-  const block = (label, html) => `<section class="cf-section"><h3 class="cf-label">${label}</h3>${html}</section>`;
+  const block = (label, html, cls = '') => `<section class="cf-section${cls}"><h3 class="cf-label">${label}</h3>${html}</section>`;
   const mine = p.diagram.nodes.some(n => n.kind === 'mine');
+  const approach = tr(p.approach);
+  const approachHTML = Array.isArray(approach)
+    ? `<ul class="cf-list">${approach.map(a => `<li>${a}</li>`).join('')}</ul>`
+    : `<p>${approach}</p>`;
+  const figure = p.topology
+    ? ''
+    : `<figure class="cf-diagram">${diagramSVG(p.diagram)}${mine ? `<figcaption>${t.mine}</figcaption>` : ''}</figure>`;
 
   return `
     <header class="cf-head">
@@ -32,9 +54,9 @@ function caseHTML(p) {
     </header>
     ${block(t.context, `<p>${tr(p.context)}</p><p class="cf-role"><strong>${t.role}</strong> ${tr(p.role)}</p>`)}
     ${block(t.problem, `<p>${tr(p.problem)}</p>`)}
-    ${block(t.approach, `<p>${tr(p.approach)}</p>
-      <figure class="cf-diagram">${diagramSVG(p.diagram)}${mine ? `<figcaption>${t.mine}</figcaption>` : ''}</figure>`)}
-    ${p.evidence.length ? block(t.evidence, `<ul class="cf-links">${p.evidence.map(linkHTML).join('')}</ul>`) : ''}
+    ${block(t.approach, `${approachHTML}${figure}`)}
+    ${p.topology ? block(t.architecture, datacenterHTML(p), ' cf-section--wide') : ''}
+    ${p.evidence.length ? block(t.evidence, evidenceHTML(p.evidence), p.evidence.some(e => e.kind === 'image') ? ' cf-section--wide' : '') : ''}
     ${block(t.results, `<ul class="cf-results">${tr(p.results).map(r => `<li>${r}</li>`).join('')}</ul>`)}
     ${p.next ? block(t.next, `<p>${tr(p.next)}</p>`) : ''}
     ${p.links.length ? block(t.links, `<ul class="cf-links">${p.links.map(linkHTML).join('')}</ul>`) : ''}
@@ -43,9 +65,16 @@ function caseHTML(p) {
   `;
 }
 
+function render(project) {
+  unmount?.();
+  body.innerHTML = caseHTML(project);
+  unmount = project.topology ? mountDatacenter(body) : null;
+}
+
 function show(project) {
   current = project;
-  body.innerHTML = caseHTML(project);
+  dialog.classList.toggle('case-file--wide', !!project.topology);
+  render(project);
   if (!dialog.open) dialog.showModal();
   dialog.scrollTop = 0;
 }
@@ -94,6 +123,8 @@ function requestClose() {
 
 function onClose() {
   const id = current?.id;
+  unmount?.();
+  unmount = null;
   current = null;
   if (location.hash.startsWith('#case/')) {
     // Opened from a link on the page → step back in history; opened from a shared URL → just clean the hash.
@@ -124,5 +155,5 @@ export function initCaseFile() {
 }
 
 export function refreshCaseFile() {
-  if (current && body) body.innerHTML = caseHTML(current);
+  if (current && body) render(current);
 }

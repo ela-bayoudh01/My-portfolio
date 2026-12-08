@@ -139,6 +139,69 @@ body:has(.case-file[open]) { overflow: hidden; }
 }
 .cf-link:hover { border-color: var(--violet); color: var(--violet); }
 
+/* Approach as a list of steps */
+.cf-list {
+  list-style: none;
+  display: grid;
+  gap: 8px;
+  max-width: 80ch;
+}
+.cf-list li {
+  position: relative;
+  padding-left: 20px;
+  line-height: 1.65;
+  color: var(--text-secondary);
+}
+.cf-list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.8em;
+  width: 10px;
+  height: 1px;
+  background: var(--violet);
+}
+
+/* Wide variant: case files that carry a full architecture (Mini Data Center) */
+.case-file--wide { width: min(1300px, calc(100vw - 32px)); }
+.cf-section--wide { grid-template-columns: minmax(0, 1fr); }
+.cf-section--wide > :not(.cf-label) { grid-column: 1; }
+
+/* Evidence screenshots */
+.cf-gallery {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 18px;
+  margin-top: 4px;
+}
+.cf-shot a {
+  display: block;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  background: var(--ink-2);
+  transition: border-color 0.25s var(--ease-out);
+}
+.cf-shot a:hover { border-color: var(--violet); }
+.cf-shot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top left;
+  transition: transform 0.4s var(--ease-out);
+}
+.cf-shot a:hover img { transform: scale(1.03); }
+.cf-shot figcaption {
+  margin-top: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  line-height: 1.5;
+  letter-spacing: 0.03em;
+  color: var(--text-secondary);
+}
+
 .cf-mitre {
   display: flex;
   flex-wrap: wrap;

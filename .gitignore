@@ -1,2 +1,7 @@
 .vscode/
 PORTFOLIO_REDESIGN_BRIEF*.md
+
+# Raw source screenshots (unprocessed, may carry metadata): only the WebP in assets/img/ ship
+assets/raw/
+# Working prompts for the redesign, kept out of the public repo
+*_PROMPT.md
